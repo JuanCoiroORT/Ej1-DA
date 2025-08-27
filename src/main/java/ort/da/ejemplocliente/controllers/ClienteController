@@ -1,0 +1,17 @@
+
+
+@RestController
+@RequestMapping("/clientes")
+public class ClienteController{
+    @GetMapping("/crear")
+    public Cliente crearCliente(){
+        Cliente cliente = new Cliente();
+        return cliente;
+    }
+
+    @PostMapping("/crear")
+    public Cliente crearCliente(@RequestParam long cedula, @RequestParam String nombre){
+        Cliente cliente = new Cliente(cedula, nombre);
+        return cliente;
+    }
+}
